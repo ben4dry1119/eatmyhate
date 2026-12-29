@@ -1,0 +1,3 @@
+# EATMYHATE
+
+Artist landing page.

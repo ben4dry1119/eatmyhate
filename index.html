@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030303">
+  <title>EATMYHATE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css" media="(pointer: coarse) and (max-width: 640px), (pointer: coarse) and (max-height: 500px)">
+</head>
+<body>
+  <main class="stage">
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+    <section class="identity" aria-label="EATMYHATE">
+      <button class="logo-hit" id="logoHit" aria-label="Activate EATMYHATE tentacle effect">
+        <canvas id="asciiCanvas" aria-hidden="true"></canvas>
+      </button>
+      <p class="hint" id="hint">CLICK</p>
+      <nav class="links" aria-label="Social links">
+        <a href="https://soundcloud.com/eatmyhate" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a>
+        <a href="https://open.spotify.com/artist/7qRn7YnPlDv2OicOcSC9QP" target="_blank" rel="noopener noreferrer">SPOTIFY</a>
+        <a href="https://t.me/ben4dryl" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
+      </nav>
+      <button class="skull" id="skull" type="button" aria-label="Secret" aria-expanded="false"><pre aria-hidden="true"></pre></button>
+      <p class="secret" id="secret" aria-live="polite"></p>
+    </section>
+    <div class="coordinates" aria-hidden="true">E.M.H. — 001<br>NO SIGNAL / NO GOD</div>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

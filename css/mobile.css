@@ -1,0 +1,28 @@
+/* Только телефоны. Подключается через media в index.html, на ПК не действует. */
+html, body { overflow-x: hidden; }
+.stage { overflow: hidden; overflow: clip; }
+.identity { padding: 28px 16px 64px; }
+
+/* логотип: холст строго по размеру кнопки */
+.logo-hit { width: 100%; height: clamp(84px, 24vw, 130px); }
+#asciiCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hint { margin: 10px 0 18px; font-size: 11px; color: #999; }
+
+/* ссылки: крупные кнопки под палец */
+.links { flex-direction: column; flex-wrap: nowrap; gap: 12px; width: 100%; max-width: 320px; }
+.links a {
+  display: flex; align-items: center; justify-content: center; height: 52px; padding: 0;
+  font-size: 13px; color: #eee; border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
+  background: rgba(5,5,5,.8); -webkit-tap-highlight-color: transparent;
+}
+.links a.biting { z-index: 4; }
+.links a:active { border-color: #ffc800; }
+.skull { margin-top: 22px; -webkit-tap-highlight-color: transparent; }
+.secret { margin-top: 8px; }
+.coordinates { right: 16px; bottom: 14px; font-size: 9px; color: #777; }
+
+/* телефон боком: кнопки в ряд */
+@media (orientation: landscape) {
+  .links { flex-direction: row; max-width: 560px; }
+  .links a { flex: 1; }
+}
