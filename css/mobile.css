@@ -32,3 +32,9 @@ html, body { overflow-x: hidden; }
 .links a .word::before { width: 18px; height: 18px; margin-right: 10px; vertical-align: -4px; }
 
 .halo-wrap .skull { margin: 0; }
+
+body { padding-bottom: 72px; }
+
+.links a { --x: -1px; --y: -1px; }
+.links a::after { inset: var(--y) var(--x); }
+

@@ -261,7 +261,7 @@
       if (!touch) return;
       e.preventDefault();
       lift();
-      setTimeout(() => { location.href = link.href; }, 420);
+      setTimeout(() => { location.href = link.href; }, 650);
     });
   });
   // вернулись назад: кнопка снова обычная
@@ -280,12 +280,21 @@
   const rand = () => noise[Math.floor(Math.random() * noise.length)];
   skull.querySelector('pre').textContent = "         _.,,,.._\n      ,d$$$$$$$SSIi:.\n    ,S$$$$$$$$$$$$SIIi:.\n   jI$$$$$$$$$$$$$SISSi:.\n  ,S$$$$$$$$$$$$$$$$$$Ii:\n jª?$$$$$$$$$$$$$$$S$$Ii\n :  ?$$$$$$$$$$S7IISS$$I:\nj_ /$$7`°4$$$$7:iIS$$$$I’\nª?\"?$$:   `$k :iIIS$$$7’\n ¦  ?$L,  ,d$     $$$7’\n,d._J$$$$S$$$L,_•’$$\n?$$$$$$k:?$$ª°,  °’\n\\:`°ºª°^`:jIS7\nj$k,i;/_,oSSI’\n?SSS$$$$$?ª`\n `ªºª°\"`";
   let timer;
+  // голос звучит вместе с надписью, музыка на это время становится тише (на iPhone не тише)
+  const voice = document.getElementById('voice');
+  const music = document.getElementById('bgm');
+  const duck = on => { music.volume = on ? .45 : 1; };
+  voice.addEventListener('ended', () => duck(false));
   skull.addEventListener('click', () => {
     clearInterval(timer);
     const open = skull.getAttribute('aria-expanded') !== 'true';
     skull.setAttribute('aria-expanded', open);
     out.textContent = '';
+    voice.pause();
+    voice.currentTime = 0;
+    duck(open);
     if (!open) return;
+    voice.play().catch(() => duck(false));
     out.setAttribute('aria-label', phrase);
     // пробелы не заменяются, чтобы строки не прыгали
     let step = 0;
@@ -302,7 +311,7 @@
         .map(c => c === ' ' ? c : rand()).join('');
       out.replaceChildren(done, raw);
       if (solved >= n) clearInterval(timer);
-    }, 45);
+    }, 51); // вся фраза проявляется примерно за 5 секунд, как звучит запись
   });
 })();
 

@@ -78,3 +78,57 @@ body { overflow-y: auto; }
 .skull:hover, .skull:focus-visible, .skull[aria-expanded="true"] { color: #ddd; filter: drop-shadow(0 0 5px rgba(255,255,255,.85)) drop-shadow(0 0 14px rgba(255,255,255,.45)); }
 .secret { color: #f4f4f4; text-shadow: 0 0 6px rgba(255,255,255,.85), 0 0 16px rgba(255,255,255,.45); }
 .secret .raw { color: #ff1f30; text-shadow: 0 0 8px #c4000f; }
+
+/* трайбл по бокам черепа */
+.tribal { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 0 3px rgba(255,255,255,.35)); }
+
+/* плеер */
+.player { position: fixed; z-index: 6; left: max(16px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 0 16px; overflow: hidden; border: 1px solid rgba(255,30,48,.45); border-radius: 999px; background: rgba(8,8,8,.75); color: #ddd; font: 11px monospace; letter-spacing: .18em; cursor: pointer; }
+.player b { min-width: 9ch; text-align: left; color: #ff2a3a; }
+.player i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ff1f30; box-shadow: 0 0 8px #ff0a1e; transform-origin: left; transform: scaleX(0); }
+.player:hover, .player:focus-visible { border-color: #ff2a3a; box-shadow: 0 0 14px rgba(255,20,40,.45); }
+
+/* тёмные края */
+.crt { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6)); }
+
+/* проявление из темноты */
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.links a, .halo-wrap, .player { animation: rise 1.4s ease both; }
+.links a:nth-child(2) { animation-delay: .15s; }
+.links a:nth-child(3) { animation-delay: .3s; }
+.halo-wrap { animation-delay: .55s; }
+.player { animation-delay: .9s; }
+@media (prefers-reduced-motion: reduce) { .links a, .halo-wrap, .player { animation: none; } }
+
+
+/* стекло появляется каплей из центра и вырастает в кнопку */
+.links a { --x: -18px; --y: -7px; }
+.links a::after { inset: var(--y) var(--x); transform: none; opacity: 0; transition: opacity .2s; }
+.links a.lift::after { opacity: 1; transform: none; animation: drop .6s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes drop {
+  0% { inset: calc(50% - 3px) calc(50% - 3px); opacity: 0; }
+  20% { inset: calc(50% - 9px) calc(50% - 8px); opacity: 1; }
+  40% { inset: calc(var(--y) - 5px) calc(50% - 22px); }
+  72% { inset: calc(var(--y) + 2px) calc(var(--x) - 7px); }
+  87% { inset: calc(var(--y) - 1px) calc(var(--x) + 3px); }
+  100% { inset: var(--y) var(--x); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .links a.lift::after { animation: none; } }
+
+/* если страница выше экрана, верх не должен уезжать за край */
+body, .stage, main { justify-content: safe center; align-content: safe center; }
+
+/* туманное кладбище снизу: верх экрана чёрный, переход посередине */
+.scene {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+  background: url("../img/scene.jpg") 40% 100% / cover no-repeat; filter: brightness(.8);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 28%, rgba(0,0,0,.45) 50%, #000 76%);
+  mask-image: linear-gradient(to bottom, transparent 28%, rgba(0,0,0,.45) 50%, #000 76%);
+}
+
+/* чёрная тень-круг внутри нимба, чтобы череп читался на тумане */
+.halo-wrap::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle closest-side, #000 0 52%, rgba(0,0,0,.93) 64%, rgba(0,0,0,.55) 78%, transparent 96%);
+}
+.halo-wrap { isolation: isolate; }

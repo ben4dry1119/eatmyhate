@@ -7,9 +7,13 @@
   <title>EATMYHATE</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css" media="(pointer: coarse) and (max-width: 640px), (pointer: coarse) and (max-height: 500px)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20fill%3D%27%23050505%27/%3E%3Cpath%20d%3D%27M14%204h4v7h7v4h-7v13h-4V15H7v-4h7z%27%20fill%3D%27%23e8142a%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="EATMYHATE: SoundCloud, Spotify, Telegram.">
 </head>
 <body>
   <main class="stage">
+    <div class="scene" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <canvas id="fxCanvas" aria-hidden="true"></canvas>
     <section class="identity" aria-label="EATMYHATE">
@@ -30,9 +34,14 @@
     </section>
     <div class="coordinates" aria-hidden="true">E.M.H. — 001<br>NO SIGNAL / NO GOD</div>
   </main>
+  <button id="player" class="player" type="button"><b>▶ PLAY</b><span>0:00</span><i></i></button>
+  <div class="crt" aria-hidden="true"></div>
+  <audio id="voice" src="audio/voice.mp3" preload="auto"></audio>
   <audio id="bgm" src="audio/track.mp3" preload="auto"></audio>
   <script src="js/script.js"></script>
   <script src="js/spectrum.js"></script>
   <script src="js/halo.js"></script>
+  <script src="js/tribal.js"></script>
+  <script src="js/extra.js"></script>
 </body>
 </html>
