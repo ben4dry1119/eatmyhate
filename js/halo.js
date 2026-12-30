@@ -10,7 +10,7 @@
   const SIZE = 300, HALF = 16, COUNT = HALF * 2, R = 100;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? .35 : 1;
   const level = new Float32Array(bands);
-  let bass = 0, last = 0;
+  let bass = 0, last = 0, flip = 0, spin = 0, speed = 0;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = canvas.height = SIZE * dpr;
@@ -40,6 +40,13 @@
     const idle = playing ? 0 : (Math.sin(now / 700) + 1) / 2;
     const radius = R + (bass * bass * 9 + idle * 3) * calm;
 
+    // музыка пошла: кресты один раз переворачиваются, потом запускается карусель
+    flip = Math.max(0, Math.min(1, flip + (playing ? dt : -dt) / .9));
+    const turn = flip * flip * (3 - 2 * flip) * Math.PI;
+    const wanted = playing && flip === 1 ? (.55 + bass * .7) * calm : 0;
+    speed += (wanted - speed) * (1 - Math.exp(-dt / .6));
+    spin = (spin + speed * dt) % (Math.PI * 2);
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, SIZE, SIZE);
     ctx.translate(SIZE / 2, SIZE / 2);
@@ -57,15 +64,19 @@
     ctx.lineWidth = 1.2 + bass * 2;
     ctx.stroke();
 
-    // кресты всегда стоят прямо; басы снизу, высокие сверху, симметрично
+    // у каждого креста своя частота, она едет по кругу вместе с ним
     for (let i = 0; i < COUNT; i++) {
       const k = i < HALF ? i : COUNT - 1 - i;
       const v = level[Math.round(k * (bands - 1) / (HALF - 1))] ** 2.4; // контраст: громкое выделяется
-      const a = Math.PI / 2 + (i + .5) / COUNT * Math.PI * 2;
+      const a = Math.PI / 2 + (i + .5) / COUNT * Math.PI * 2 + spin;
       const size = .18 + v * .32 * calm + idle * .03;
       const d = radius + v * 15 * calm;
       ctx.globalAlpha = .4 + v * .6;
-      ctx.drawImage(sprite, Math.cos(a) * d - 40 * size, Math.sin(a) * d - 46 * size, 80 * size, 104 * size);
+      ctx.save();
+      ctx.translate(Math.cos(a) * d, Math.sin(a) * d);
+      ctx.rotate(turn);
+      ctx.drawImage(sprite, -40 * size, -52 * size, 80 * size, 104 * size);
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(draw);

@@ -73,3 +73,8 @@ body { overflow-y: auto; }
 #halo { position: absolute; inset: 0; width: 300px; height: 300px; pointer-events: none; }
 .halo-wrap .skull { position: relative; margin: 0; }
 .halo-wrap + .secret { margin-top: 0; }
+
+/* череп остаётся бело-серым и светится; фраза белая, шифр красный */
+.skull:hover, .skull:focus-visible, .skull[aria-expanded="true"] { color: #ddd; filter: drop-shadow(0 0 5px rgba(255,255,255,.85)) drop-shadow(0 0 14px rgba(255,255,255,.45)); }
+.secret { color: #f4f4f4; text-shadow: 0 0 6px rgba(255,255,255,.85), 0 0 16px rgba(255,255,255,.45); }
+.secret .raw { color: #ff1f30; text-shadow: 0 0 8px #c4000f; }

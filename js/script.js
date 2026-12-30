@@ -293,8 +293,14 @@
     timer = setInterval(() => {
       step++;
       const typed = Math.min(step, n), solved = Math.max(0, step - n - 8);
-      out.textContent = [...phrase.slice(0, typed)]
-        .map((c, i) => c === ' ' || i < solved ? c : rand()).join('');
+      // готовые буквы белые, а ещё не проявившиеся символы красные
+      const done = document.createElement('span');
+      done.textContent = phrase.slice(0, Math.min(solved, typed));
+      const raw = document.createElement('span');
+      raw.className = 'raw';
+      raw.textContent = [...phrase.slice(done.textContent.length, typed)]
+        .map(c => c === ' ' ? c : rand()).join('');
+      out.replaceChildren(done, raw);
       if (solved >= n) clearInterval(timer);
     }, 45);
   });
