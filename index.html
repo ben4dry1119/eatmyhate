@@ -22,12 +22,17 @@
         <a href="https://open.spotify.com/artist/7qRn7YnPlDv2OicOcSC9QP" target="_blank" rel="noopener noreferrer">SPOTIFY</a>
         <a href="https://t.me/ben4dryl" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
       </nav>
-      <button class="skull" id="skull" type="button" aria-label="Secret" aria-expanded="false"><pre aria-hidden="true"></pre></button>
+      <div class="halo-wrap">
+        <canvas id="halo" aria-hidden="true"></canvas>
+        <button class="skull" id="skull" type="button" aria-label="Secret" aria-expanded="false"><pre aria-hidden="true"></pre></button>
+      </div>
       <p class="secret" id="secret" aria-live="polite"></p>
     </section>
     <div class="coordinates" aria-hidden="true">E.M.H. — 001<br>NO SIGNAL / NO GOD</div>
   </main>
   <audio id="bgm" src="audio/track.mp3" preload="auto"></audio>
   <script src="js/script.js"></script>
+  <script src="js/spectrum.js"></script>
+  <script src="js/halo.js"></script>
 </body>
 </html>
