@@ -86,7 +86,7 @@
         const y = cy + dy * length * p + dx * side;
         const glyph = tentacleChars[Math.floor((i * 7 + j * 3 + t * .035 * slow) % tentacleChars.length)];
         const alpha = (.4 + .6 * (1 - p * .25)) * (phone.matches ? Math.min(1, .3 + p * 1.6) : 1);
-        ctx.fillStyle = (i + j) % 4 === 0 ? `rgba(255,151,0,${alpha})` : `rgba(255,200,0,${alpha})`;
+        ctx.fillStyle = (i + j) % 4 === 0 ? `rgba(165,0,14,${alpha})` : `rgba(255,10,30,${alpha})`;
         ctx.font = `${phone.matches ? 10 : Math.max(8, 13 - p * 4)}px monospace`;
         ctx.fillText(glyph, x, y);
       }
@@ -106,7 +106,7 @@
       s.x += s.vx * dt; s.y += s.vy * dt;
       if (s.x < 0 || s.x > W) { s.x = Math.max(0, Math.min(W, s.x)); s.vx *= -.8; }
       if (s.y < 0 || s.y > H) { s.y = Math.max(0, Math.min(H, s.y)); s.vy *= -.8; }
-      ctx.fillStyle = `rgba(255,${Math.round(120 + 110 * s.life)},0,${Math.min(1, s.life * 1.6)})`;
+      ctx.fillStyle = `rgba(255,${Math.round(10 + 50 * s.life)},${Math.round(20 + 45 * s.life)},${Math.min(1, s.life * 1.6)})`;
       ctx.fillText(s.glyph, s.x, s.y);
     }
   }
@@ -119,7 +119,7 @@
     sctx.save();
     sctx.font = `900 ${size}px Arial, Helvetica, sans-serif`;
     sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
-    sctx.fillStyle = `rgba(255,200,0,${lit ? .32 * (1 - g) : .14})`;
+    sctx.fillStyle = `rgba(255,10,30,${lit ? .32 * (1 - g) : .14})`;
     sctx.fillText('EATMYHATE', w / 2, h / 2, w * .98);
     sctx.restore();
     sctx.font = `bold ${CH === 5 ? 6.5 : 8}px monospace`;
@@ -146,10 +146,10 @@
         const px = x + shift + (x - w / 2) * blow;
         const py = y + CH + (y - h / 2) * blow * 4;
         if (shift) {
-          sctx.fillStyle = 'rgba(255,70,0,.8)'; sctx.fillText(glyph, px - 6, py);
-          sctx.fillStyle = 'rgba(255,255,190,.8)'; sctx.fillText(glyph, px + 6, py);
+          sctx.fillStyle = 'rgba(120,0,30,.8)'; sctx.fillText(glyph, px - 6, py);
+          sctx.fillStyle = 'rgba(255,130,140,.8)'; sctx.fillText(glyph, px + 6, py);
         }
-        sctx.fillStyle = lit || glow > .3 ? '#ffe21f' : warm ? '#ffc800' : '#ff9700';
+        sctx.fillStyle = lit || glow > .3 ? '#ff5560' : warm ? '#ff2236' : '#ee1528';
         sctx.fillText(glyph, px, py);
       }
     }

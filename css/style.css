@@ -32,18 +32,18 @@ body { overflow: hidden; background: #030303; color: #eee; font-family: Arial, H
 .identity { position: relative; z-index: 1; }
 .stage { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .links a, .hint { text-shadow: 0 0 4px #000, 0 0 8px #000; }
-.logo-hit.lit #asciiCanvas { filter: drop-shadow(0 0 5px #ffc800) drop-shadow(0 0 18px rgba(255,200,0,.75)); }
+.logo-hit.lit #asciiCanvas { filter: drop-shadow(0 0 5px #ff0a1e) drop-shadow(0 0 18px rgba(255,10,30,.75)); }
 .links a { position: relative; padding: 8px 0; }
 body { overflow-y: auto; }
 .skull { margin-top: 34px; padding: 6px 10px; border: 0; background: transparent; color: #aaa; cursor: pointer; transition: color .2s, filter .2s; }
 .skull pre { margin: 0; font: bold 8px/1.15 "Courier New", monospace; text-align: left; }
-.skull:hover, .skull:focus-visible, .skull[aria-expanded="true"] { color: #ffe21f; filter: drop-shadow(0 0 6px #ffc800); }
-.secret { min-height: 3em; max-width: 34ch; margin: 14px 0 0; font: 13px/1.5 monospace; letter-spacing: .12em; color: #ffe21f; text-shadow: 0 0 8px #ff9700; }
+.skull:hover, .skull:focus-visible, .skull[aria-expanded="true"] { color: #ff2a3a; filter: drop-shadow(0 0 6px #ff0a1e); }
+.secret { min-height: 3em; max-width: 34ch; margin: 14px 0 0; font: 13px/1.5 monospace; letter-spacing: .12em; color: #ff2a3a; text-shadow: 0 0 8px #c4000f; }
 
 /* жёлтые значки у кнопок: живут и в обычной надписи, и в «стеклянной» после укуса */
 .links a .word::before {
   content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -3px;
-  background: #ffe21f; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  background: #ff2a3a; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
 }
 .links a[href*="soundcloud.com"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2018h10a4%204%200%200%200%20.5-8A6%206%200%200%200%206%209.500%204.300%204.300%200%200%200%207%2018z%27/%3E%3C/svg%3E"); }
 .links a[href*="spotify.com"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E"); }
