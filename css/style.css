@@ -118,13 +118,7 @@ body { overflow-y: auto; }
 /* если страница выше экрана, верх не должен уезжать за край */
 body, .stage, main { justify-content: safe center; align-content: safe center; }
 
-/* туманное кладбище снизу: верх экрана чёрный, переход посередине */
-.scene {
-  position: fixed; left: 0; right: 0; bottom: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
-  background: url("../img/scene.jpg") 40% 100% / cover no-repeat; filter: brightness(.8);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 28%, rgba(0,0,0,.45) 50%, #000 76%);
-  mask-image: linear-gradient(to bottom, transparent 28%, rgba(0,0,0,.45) 50%, #000 76%);
-}
+
 
 /* чёрная тень-круг внутри нимба, чтобы череп читался на тумане */
 .halo-wrap::before {
