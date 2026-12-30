@@ -21,7 +21,6 @@ body { overflow: hidden; background: #030303; color: #eee; font-family: Arial, H
 .logo-hit:hover + .hint { color: #aaa; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 42px); }
 .links a { color: #aaa; text-decoration: none; font: 11px/1 monospace; letter-spacing: .18em; transition: color .2s ease, text-shadow .2s ease; }
-.links a:hover { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.65); }
 .coordinates { position: absolute; right: 22px; bottom: 20px; color: #454545; font: 8px/1.7 monospace; letter-spacing: .12em; text-align: right; }
 @media (max-width: 520px) {
   .hint { margin-bottom: 30px; font-size: 8px; }
@@ -35,21 +34,36 @@ body { overflow: hidden; background: #030303; color: #eee; font-family: Arial, H
 .links a, .hint { text-shadow: 0 0 4px #000, 0 0 8px #000; }
 .logo-hit.lit #asciiCanvas { filter: drop-shadow(0 0 5px #ffc800) drop-shadow(0 0 18px rgba(255,200,0,.75)); }
 .links a { position: relative; padding: 8px 0; }
-.links a:is(:hover, :focus-visible) { color: #ffe21f; text-shadow: 0 0 6px #ffc800, 0 0 18px #ff9700; }
-.links a.burst .word { visibility: hidden; }
-.maw { position: absolute; left: 50%; top: 50%; opacity: 0; pointer-events: none; z-index: 2; }
-.maw pre { position: absolute; left: 0; top: 0; margin: 0; font: bold 9px/9px monospace; letter-spacing: 0; color: #f4efe6; text-shadow: 0 0 6px #ff1e1e, 0 0 14px #a30010; transition: transform .14s cubic-bezier(.6,0,1,1); }
-.maw .up { transform: translate(-50%, -76px); }
-.maw .down { transform: translate(-50%, 31px); }
-.links a.biting .maw { opacity: 1; }
-.links a.shut .up { transform: translate(-50%, -37px); }
-.links a.shut .down { transform: translate(-50%, -8px); }
-.bit { position: absolute; left: 50%; top: 50%; color: #ffe21f; pointer-events: none; z-index: 3; }
-.glass { position: absolute; left: 50%; top: 50%; padding: 15px 20px; white-space: nowrap; border-radius: 999px; color: #fff; text-shadow: 0 0 8px rgba(255,200,0,.9); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 30px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); opacity: 0; visibility: hidden; transform: translate(-50%, -35%) scale(.7); }
-.links a.burst { z-index: 4; }
-.links a.burst .glass { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); transition: opacity .25s .12s, transform .35s .12s cubic-bezier(.2,1.5,.4,1); }
 body { overflow-y: auto; }
 .skull { margin-top: 34px; padding: 6px 10px; border: 0; background: transparent; color: #aaa; cursor: pointer; transition: color .2s, filter .2s; }
 .skull pre { margin: 0; font: bold 8px/1.15 "Courier New", monospace; text-align: left; }
 .skull:hover, .skull:focus-visible, .skull[aria-expanded="true"] { color: #ffe21f; filter: drop-shadow(0 0 6px #ffc800); }
 .secret { min-height: 3em; max-width: 34ch; margin: 14px 0 0; font: 13px/1.5 monospace; letter-spacing: .12em; color: #ffe21f; text-shadow: 0 0 8px #ff9700; }
+
+/* жёлтые значки у кнопок: живут и в обычной надписи, и в «стеклянной» после укуса */
+.links a .word::before {
+  content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -3px;
+  background: #ffe21f; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.links a[href*="soundcloud.com"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2018h10a4%204%200%200%200%20.5-8A6%206%200%200%200%206%209.500%204.300%204.300%200%200%200%207%2018z%27/%3E%3C/svg%3E"); }
+.links a[href*="spotify.com"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E"); }
+.links a[href*="t.me"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%204%203%2011l6%202%202%206%203-4%205%204z%27/%3E%3Cpath%20d%3D%27m9%2013%208-6%27/%3E%3C/svg%3E"); }
+
+/* свой цвет у каждой кнопки (R, G, B) */
+.links a[href*="soundcloud.com"] { --c: 255, 119, 0; }
+.links a[href*="spotify.com"] { --c: 30, 215, 96; }
+.links a[href*="t.me"] { --c: 42, 171, 238; }
+
+/* стеклянная подложка: всплывает, не сдвигая соседние кнопки */
+.links a { isolation: isolate; transition: color .25s, text-shadow .25s, border-color .25s, transform .35s cubic-bezier(.2,1.5,.4,1); }
+.links a::after {
+  content: ""; position: absolute; inset: -7px -18px; z-index: -1; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(var(--c),.16) 45%, rgba(var(--c),.3));
+  border: 1px solid rgba(var(--c),.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 18px rgba(var(--c),.65), 0 0 42px rgba(var(--c),.3), 0 12px 28px rgba(0,0,0,.55);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6);
+  opacity: 0; transform: scale(.8); transition: opacity .25s, transform .35s cubic-bezier(.2,1.5,.4,1);
+}
+.links a.lift { z-index: 4; transform: translateY(-7px); color: #fff; text-shadow: 0 0 10px rgba(var(--c),1); }
+.links a.lift::after { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .links a, .links a::after { transition: opacity .2s; } }

@@ -238,74 +238,36 @@
   requestAnimationFrame(frame);
 })();
 
-// Вампирская ASCII-пасть: один укус, взрыв надписи, стеклянная кнопка
+// Кнопки: всплывают стеклом и светятся своим цветом
 (() => {
-  const upper = "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n/^\\/^\\/^^\\/^^^^\\/^^^^\\/^^\\/^\\/^\\\n|M||U||  ||    ||    ||  ||U||M|\n'-''-'\\  /'----''----'\\  /'-''-'\n       \\/              \\/       ";
-  const lower = "          /\\        /\\          \n.-..-..-./  \\.----./  \\.-..-..-.\n|M||U||U||  ||    ||  ||U||U||M|\n\\v/\\v/\\v/\\vv/\\vvvv/\\vv/\\v/\\v/\\v/\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%";
-  const bits = '▓▒░#%&*+=:;!?/\\<>^v';
   const links = [...document.querySelectorAll('.links a')];
-  const resets = new Map();
+  const reset = () => links.forEach(link => link.classList.remove('lift'));
 
   links.forEach(link => {
-    const word = link.textContent.trim();
-    link.setAttribute('aria-label', word);
-    link.innerHTML = '<span class="word"></span><span class="maw" aria-hidden="true"><pre class="up"></pre><pre class="down"></pre></span><span class="glass" aria-hidden="true"></span>';
-    link.querySelector('.word').textContent = word;
-    link.querySelector('.glass').textContent = word;
-    link.querySelector('.up').textContent = upper;
-    link.querySelector('.down').textContent = lower;
-    let timers = [], touch = false;
+    const word = document.createElement('span');
+    word.className = 'word';
+    word.textContent = link.textContent.trim();
+    link.replaceChildren(word);
+    let touch = false;
+    const lift = () => { reset(); link.classList.add('lift'); };
 
-    function explode() {
-      for (let n = 0; n < 36; n++) {
-        const bit = document.createElement('span');
-        bit.className = 'bit';
-        bit.setAttribute('aria-hidden', 'true');
-        const all = word + bits;
-        bit.textContent = all[Math.floor(Math.random() * all.length)];
-        link.appendChild(bit);
-        const a = Math.random() * Math.PI * 2, d = 35 + Math.random() * 75;
-        bit.animate([
-          { transform: 'translate(-50%,-50%)', opacity: 1 },
-          { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) rotate(${Math.random() * 360 - 180}deg)`, opacity: 0 }
-        ], { duration: 450 + Math.random() * 350, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' })
-          .onfinish = () => bit.remove();
-      }
-    }
-    function start() {
-      if (link.classList.contains('biting') || link.classList.contains('burst')) return;
-      links.forEach(other => other !== link && resets.get(other)());
-      link.classList.add('biting');
-      // клацнула, пауза, взрыв
-      timers = [
-        setTimeout(() => link.classList.add('shut'), 120),
-        setTimeout(() => { link.classList.remove('biting', 'shut'); link.classList.add('burst'); explode(); }, 420)
-      ];
-    }
-    function reset() {
-      timers.forEach(clearTimeout);
-      link.classList.remove('biting', 'shut', 'burst');
-    }
-    resets.set(link, reset);
-
-    link.addEventListener('pointerenter', e => e.pointerType === 'mouse' && start());
+    link.addEventListener('pointerenter', e => e.pointerType === 'mouse' && lift());
     link.addEventListener('pointerleave', e => e.pointerType === 'mouse' && reset());
     link.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
-    link.addEventListener('focus', () => link.matches(':focus-visible') && start());
+    link.addEventListener('focus', () => link.matches(':focus-visible') && lift());
     link.addEventListener('blur', () => !touch && reset());
-    // на телефоне: один тап кусает и сразу открывает ссылку
+    // на телефоне: тап подсвечивает кнопку и сразу открывает ссылку
     link.addEventListener('click', e => {
       if (!touch) return;
       e.preventDefault();
-      if (link.classList.contains('biting')) return;
-      start();
-      setTimeout(() => { location.href = link.href; }, 480);
+      lift();
+      setTimeout(() => { location.href = link.href; }, 420);
     });
-    // вернулись назад: кнопка снова обычная
-    window.addEventListener('pageshow', e => e.persisted && reset());
   });
+  // вернулись назад: кнопка снова обычная
+  window.addEventListener('pageshow', e => e.persisted && reset());
   document.addEventListener('pointerdown', e => {
-    if (!e.target.closest('.links a')) resets.forEach(reset => reset());
+    if (!e.target.closest('.links a')) reset();
   });
 })();
 
@@ -335,5 +297,14 @@
         .map((c, i) => c === ' ' || i < solved ? c : rand()).join('');
       if (solved >= n) clearInterval(timer);
     }, 45);
+  });
+})();
+
+// Музыка: включается по нажатию на надпись EATMYHATE.
+// Плавное начало (2 секунды из тишины) записано в самом audio/track.mp3.
+(() => {
+  const music = document.getElementById('bgm');
+  document.getElementById('logoHit').addEventListener('click', () => {
+    if (music.paused) music.play().catch(() => {});
   });
 })();

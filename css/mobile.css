@@ -15,8 +15,9 @@ html, body { overflow-x: hidden; }
   font-size: 13px; color: #eee; border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
   background: rgba(5,5,5,.8); -webkit-tap-highlight-color: transparent;
 }
-.links a.biting { z-index: 4; }
-.links a:active { border-color: #ffc800; }
+.links a:active { border-color: rgb(var(--c)); }
+.links a::after { inset: -1px; }
+.links a.lift { border-color: transparent; transform: translateY(-4px); }
 .skull { margin-top: 22px; -webkit-tap-highlight-color: transparent; }
 .secret { margin-top: 8px; }
 .coordinates { right: 16px; bottom: 14px; font-size: 9px; color: #777; }
@@ -26,3 +27,6 @@ html, body { overflow-x: hidden; }
   .links { flex-direction: row; max-width: 560px; }
   .links a { flex: 1; }
 }
+
+/* значки чуть крупнее под телефон */
+.links a .word::before { width: 18px; height: 18px; margin-right: 10px; vertical-align: -4px; }
